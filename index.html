@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Holo Mini is a responsive product store demo with filtering, cart management, and an accessible product modal."
+    />
+    <title>Holo Mini | Smartwatch Store Demo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="nav wrap" aria-label="Main navigation">
+        <a class="brand" href="#top" aria-label="Holo Mini home">
+          <span class="logo" aria-hidden="true">HM</span>
+          <span>
+            <strong>Holo Mini</strong>
+            <small>AR smartwatch store</small>
+          </span>
+        </a>
+        <div class="nav-links">
+          <a href="#products">Products</a>
+          <a href="#cart">Cart</a>
+          <a href="mailto:razidorra@web.de">Contact</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero wrap" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">Portfolio ecommerce project</p>
+          <h1 id="hero-title">Holo Mini smartwatch shopping experience</h1>
+          <p class="hero-text">
+            A responsive product store demo with live search, category filters,
+            product previews, cart quantity controls, and simulated checkout.
+          </p>
+          <div class="hero-actions">
+            <a class="btn primary" href="#products">Shop collection</a>
+            <a class="btn ghost" href="#project-details">View project details</a>
+          </div>
+        </div>
+        <div class="hero-media" aria-label="Featured Holo Mini Pro watch">
+          <img src="images/best.jpg" alt="Holo Mini Pro smartwatch product render" />
+          <div class="hero-badge">
+            <span>Featured</span>
+            <strong>Holo Mini Pro</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="stats wrap" id="project-details" aria-label="Project highlights">
+        <article>
+          <strong>Responsive UI</strong>
+          <span>Adapts from mobile checkout to desktop catalog layouts.</span>
+        </article>
+        <article>
+          <strong>JavaScript cart</strong>
+          <span>Add, remove, increase, decrease, and clear products.</span>
+        </article>
+        <article>
+          <strong>Accessible modal</strong>
+          <span>Product preview supports overlay click and Escape key closing.</span>
+        </article>
+      </section>
+
+      <section class="shop wrap" aria-label="Product store">
+        <section class="catalog" id="products" aria-labelledby="products-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Collection</p>
+              <h2 id="products-title">Smartwatches</h2>
+            </div>
+            <p class="muted" id="count">3 products</p>
+          </div>
+
+          <div class="toolbar" aria-label="Product filters">
+            <label class="search-field" for="searchInput">
+              <span>Search products</span>
+              <input
+                id="searchInput"
+                type="search"
+                placeholder="Search by name or feature"
+                autocomplete="off"
+              />
+            </label>
+            <div class="filter-group" aria-label="Filter by category">
+              <button class="filter-btn active" type="button" data-filter="all">
+                All
+              </button>
+              <button class="filter-btn" type="button" data-filter="pro">Pro</button>
+              <button class="filter-btn" type="button" data-filter="fitness">
+                Fitness
+              </button>
+              <button class="filter-btn" type="button" data-filter="everyday">
+                Everyday
+              </button>
+            </div>
+          </div>
+
+          <div class="product-grid" id="productGrid"></div>
+          <p class="empty-state" id="emptyState" hidden>
+            No products match your search.
+          </p>
+        </section>
+
+        <aside class="sidebar" id="cart" aria-labelledby="cart-title">
+          <div class="cart-panel">
+            <div class="cart-header">
+              <div>
+                <p class="eyebrow">Order summary</p>
+                <h2 id="cart-title">Cart</h2>
+              </div>
+              <span id="cartBadge">0</span>
+            </div>
+            <div id="cartList" class="cart-list" aria-live="polite"></div>
+            <div class="cart-total">
+              <span>Total</span>
+              <strong id="total">0,00 EUR</strong>
+            </div>
+            <button id="checkout" class="btn primary full" type="button">
+              Checkout demo
+            </button>
+            <button id="clearCart" class="btn ghost full" type="button">
+              Clear cart
+            </button>
+            <p class="demo-note">Demo project only. No payment is processed.</p>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <span>Built by Razieh Dorrazaei</span>
+        <a href="mailto:razidorra@web.de">razidorra@web.de</a>
+      </div>
+    </footer>
+
+    <div
+      id="modal"
+      class="modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modalName"
+      aria-describedby="modalDesc"
+      hidden
+    >
+      <div class="modal-content">
+        <button id="closeModal" class="icon-btn" type="button" aria-label="Close product preview">
+          x
+        </button>
+        <img id="modalImg" src="" alt="" class="modal-img" />
+        <div class="modal-body">
+          <p id="modalCategory" class="eyebrow"></p>
+          <h3 id="modalName"></h3>
+          <p id="modalDesc" class="muted"></p>
+          <div class="modal-footer">
+            <strong id="modalPrice"></strong>
+            <button id="modalAdd" class="btn primary" type="button">Add to cart</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
